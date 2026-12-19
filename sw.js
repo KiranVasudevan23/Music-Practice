@@ -5,7 +5,7 @@ const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'ear-trainer/index.html', 'ear-trainer/style.css',
-  'ear-trainer/js/theory.js', 'ear-trainer/js/synth.js', 'ear-trainer/js/player.js', 'ear-trainer/js/app.js',
+  'ear-trainer/js/theory.js', 'ear-trainer/js/synth.js', 'ear-trainer/js/player.js', 'ear-trainer/js/progression.js', 'ear-trainer/js/app.js',
   'song-player/index.html', 'song-player/style.css',
   'song-player/js/music.js', 'song-player/js/library.js', 'song-player/js/scroller.js', 'song-player/js/app.js',
 ];

@@ -17,6 +17,12 @@ Do not upload a `song-player-backup` file to GitHub. That would make your songs 
 6. Open it once from the new icon while online. After that it works offline.
 7. To bring in songs: **Back up songs** on your Mac, then **Restore from a file** on the phone.
 
+## Song progressions quiz
+
+In ear training, **Song progressions** uses the songs saved in the song player on the same device.
+It has four quiz types: pick the right sound, find the wrong chord, pick the right names, and from memory.
+Label parts of your songs, like `[Verse]` and `[Chorus]`, so it can tell you which part it is asking about.
+
 ## What each part does
 
 | File or folder | Job |

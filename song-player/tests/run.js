@@ -31,6 +31,11 @@ same(move('| Bb | F |', 12), ['| Bb | F |'], 'octave');
 same(move('Bmaj7  E', 1), ['Cmaj7  F'], 'wraps past B');
 same(Music.details('{title: My Song}\n{artist: Me}\n[G]La'), { title: 'My Song', artist: 'Me', writers: '' }, 'details');
 
+same(Music.sections('G D\n[Verse 1]\nG   D\nLa la\n[C]Oh (Em) \n[Chorus]\nC-G  x2  N.C.\ne|--3--0--|', 0),
+  [{ name: '', chords: ['G', 'D'], lyrics: [] }, { name: 'Verse 1', chords: ['G', 'D', 'C'], lyrics: ['La la', 'Oh (Em)'] }, { name: 'Chorus', chords: ['C', 'G'], lyrics: [] }], 'sections');
+same(Music.sections('G      D            C\nWonder of   it all\n[Am]Hel[G]lo [C]again\nx4')[0].lyrics, ['Wonder of it all', 'Hello again'], 'plain lyrics');
+same(Music.sections('[Verse]\nG D', 2), [{ name: 'Verse', chords: ['A', 'E'], lyrics: [] }], 'sections follow transpose');
+
 // Library and backup
 if (localStorage !== testStorage) throw new Error('Stopped, to protect your real songs');
 const s = Library.save({ title: 'One', text: 'G\nLa' });
