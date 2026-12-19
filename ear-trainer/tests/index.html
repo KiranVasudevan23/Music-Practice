@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Ear Trainer tests</title>
+<pre id="out">Running…
+</pre>
+<script>
+  const log = text => { document.getElementById('out').textContent += text + '\n'; };
+  addEventListener('error', e => log('FAILED: ' + e.message));
+</script>
+<script src="../js/theory.js"></script>
+<script src="../js/synth.js"></script>
+<script src="run.js"></script>

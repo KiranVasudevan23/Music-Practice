@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Song Player</title>
+  <meta name="theme-color" content="#f6f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17131a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Music Practice">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. Song list -->
+  <main id="library" class="screen page" hidden>
+    <a class="home" href="../index.html">Home</a>
+    <div class="top">
+      <h1>Songs</h1>
+      <a class="button primary" href="#/new">Add song</a>
+    </div>
+    <input type="search" id="search" placeholder="Search title or artist" aria-label="Search title or artist">
+    <ul id="songs"></ul>
+    <div id="empty">
+      <p>No songs yet. Paste in lyrics and chords, and they stay on this device.</p>
+      <button type="button" id="example">Add an example song</button>
+    </div>
+    <p id="no-match">No songs match your search.</p>
+    <section class="backup">
+      <h2>Backup</h2>
+      <p>Songs are saved only on this device. Back them up to keep them safe, or to copy them to another device.</p>
+      <div class="row">
+        <button type="button" id="backup">Back up songs</button>
+        <button type="button" id="restore">Restore from a file</button>
+        <input type="file" id="restore-file" accept=".json,application/json" hidden>
+      </div>
+      <p id="backup-message" role="status"></p>
+    </section>
+  </main>
+
+  <!-- 2. Add or edit -->
+  <main id="editor" class="screen page" hidden>
+    <form id="form">
+      <h1 id="editor-title"></h1>
+      <label>Title <input name="title" autocomplete="off"></label>
+      <label>Artist <input name="artist" autocomplete="off"></label>
+      <label>Songwriters <input name="writers" autocomplete="off"></label>
+      <label>Lyrics and chords
+        <textarea name="text" rows="18" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off" aria-describedby="text-help"></textarea>
+      </label>
+      <p class="help" id="text-help">Put chords on the line above the lyrics, or inside them like [Am]this. Label parts like [Chorus].</p>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="row">
+        <button class="primary" type="submit">Save</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="button" class="danger" id="delete">Delete song</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 3. Play along -->
+  <div id="player" class="screen" hidden>
+    <header>
+      <a class="button quiet" href="#/">Songs</a>
+      <a class="button quiet" id="edit">Edit</a>
+    </header>
+    <main id="scroller" tabindex="0" aria-label="Lyrics and chords">
+      <article id="sheet">
+        <h1 id="song-title"></h1>
+        <p id="song-credit"></p>
+        <div id="lines"></div>
+      </article>
+    </main>
+    <footer>
+      <div id="more" hidden>
+        <div class="stepper"><span>Transpose</span>
+          <button type="button" data-transpose="-1" aria-label="Transpose down">−</button>
+          <output id="transpose-value"></output>
+          <button type="button" data-transpose="1" aria-label="Transpose up">+</button>
+        </div>
+        <div class="stepper"><span>Text size</span>
+          <button type="button" data-size="-2" aria-label="Smaller text">−</button>
+          <output id="size-value"></output>
+          <button type="button" data-size="2" aria-label="Larger text">+</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="primary" id="play">Scroll</button>
+        <label id="speed-label"><span><span>Speed</span><span id="time-left"></span></span>
+          <input type="range" id="speed" min="1" max="40">
+        </label>
+        <button type="button" id="more-toggle" aria-expanded="false" aria-controls="more">Adjust</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/music.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/scroller.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

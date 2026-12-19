@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ear Trainer</title>
+  <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151a19" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Music Practice">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 1. Setup -->
+    <form id="setup" class="screen">
+      <a class="home" href="../index.html">Home</a>
+      <h1>Ear Trainer</h1>
+
+      <fieldset>
+        <legend>Exercise</legend>
+        <div class="choices stacked" id="exercises"></div>
+      </fieldset>
+
+      <fieldset data-for="highlow">
+        <legend>Distance between the notes</legend>
+        <div class="choices">
+          <label><input type="radio" name="gap" value="wide"><span>Wide</span></label>
+          <label><input type="radio" name="gap" value="medium"><span>Medium</span></label>
+          <label><input type="radio" name="gap" value="narrow"><span>One half step</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-for="chord member">
+        <legend>Chord types</legend>
+        <div class="choices" id="types"></div>
+        <p class="error" id="types-error" role="alert"></p>
+      </fieldset>
+
+      <fieldset data-for="chord member">
+        <legend>Play the chord</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="together"><span>All at once</span></label>
+          <label><input type="radio" name="mode" value="broken"><span>One note at a time</span></label>
+          <label><input type="radio" name="mode" value="both"><span>One at a time, then together</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sound</legend>
+        <div class="choices">
+          <label><input type="radio" name="instrument" value="piano"><span>Piano</span></label>
+          <label><input type="radio" name="instrument" value="guitar"><span>Guitar</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Questions</legend>
+        <div class="choices">
+          <label><input type="radio" name="count" value="10"><span>10</span></label>
+          <label><input type="radio" name="count" value="20"><span>20</span></label>
+          <label><input type="radio" name="count" value="50"><span>50</span></label>
+        </div>
+      </fieldset>
+
+      <button class="primary" type="submit">Start</button>
+
+      <section id="progress" hidden>
+        <h2>Your progress</h2>
+        <div id="progress-body"></div>
+        <button type="button" class="quiet" id="reset">Clear progress</button>
+      </section>
+    </form>
+
+    <!-- 2. Quiz -->
+    <section id="quiz" class="screen" hidden>
+      <header class="bar">
+        <span id="counter"></span>
+        <span id="score"></span>
+        <button type="button" class="quiet" id="end">End session</button>
+      </header>
+      <progress id="meter" aria-label="Questions answered"></progress>
+      <h1 id="prompt"></h1>
+      <button type="button" id="replay">Play again <kbd>R</kbd></button>
+      <div id="options" class="options"></div>
+      <div id="feedback" hidden>
+        <p id="verdict" role="status"></p>
+        <p id="explain"></p>
+        <div id="keys"></div>
+        <div class="choices" id="compare"></div>
+        <button type="button" class="primary" id="next"></button>
+      </div>
+    </section>
+
+    <!-- 3. Results -->
+    <section id="results" class="screen" hidden>
+      <h1 id="result-title"></h1>
+      <div id="result-body"></div>
+      <div class="choices">
+        <button type="button" class="primary" id="again">Practice again</button>
+        <button type="button" id="change">Change setup</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theory.js"></script>
+  <script src="js/synth.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Song Player tests</title>
+<pre id="out">Running…
+</pre>
+<script>
+  const log = text => { document.getElementById('out').textContent += text + '\n'; };
+  addEventListener('error', e => log('FAILED: ' + e.message));
+</script>
+<script>
+  // A pretend storage, so tests never touch your real songs.
+  const fake = {};
+  const testStorage = { getItem: k => k in fake ? fake[k] : null, setItem: (k, v) => { fake[k] = String(v); } };
+  Object.defineProperty(window, 'localStorage', { value: testStorage });
+</script>
+<script src="../js/music.js"></script>
+<script src="../js/library.js"></script>
+<script src="run.js"></script>

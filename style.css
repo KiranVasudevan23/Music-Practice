@@ -1,0 +1,22 @@
+/* The start screen only. Each app has its own style.css. */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font: 17px/1.5 system-ui, sans-serif;
+  background: light-dark(#f4f5f7, #14171c); color: light-dark(#191d24, #e9ecf1);
+}
+main {
+  min-height: 100vh; min-height: 100dvh; max-width: 560px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+}
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
+.choice {
+  display: block; padding: 26px 24px; border-radius: 12px; text-decoration: none;
+  background: var(--color); color: light-dark(#ffffff, #10151b); touch-action: manipulation;
+}
+.ear  { --color: light-dark(#0b5f59, #6fd0c5); }
+.song { --color: light-dark(#6a3289, #d3a6ee); }
+.choice strong { display: block; font-size: 22px; }
+.choice:hover { filter: brightness(1.08); }
+.choice:focus-visible { outline: 3px solid var(--color); outline-offset: 3px; }
