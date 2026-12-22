@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sing along</title>
+  <meta name="theme-color" content="#f6f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17131a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Music Practice">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. Song list -->
+  <main id="library" class="screen" hidden>
+    <a class="home" href="../index.html">Home</a>
+    <h1>Sing along</h1>
+    <input type="search" id="search" placeholder="Search title or artist" aria-label="Search title or artist">
+    <ul id="songs"></ul>
+    <p id="empty">No songs yet. Add them in the <a href="../song-player/index.html">Song player</a>, and they show up here too.</p>
+    <p id="no-match">No songs match your search.</p>
+  </main>
+
+  <!-- 2. Sing -->
+  <div id="player" class="screen" hidden>
+    <header>
+      <a class="back" href="#/">Songs</a>
+      <select id="sound" aria-label="Sound">
+        <option value="strings">Strings</option>
+        <option value="piano">Piano</option>
+        <option value="guitar">Guitar</option>
+      </select>
+      <button type="button" id="more-toggle" aria-expanded="false" aria-controls="more">Adjust</button>
+    </header>
+    <div id="more" hidden>
+      <div class="stepper"><span>Transpose</span>
+        <button type="button" data-transpose="-1" aria-label="Transpose down">−</button>
+        <output id="transpose-value"></output>
+        <button type="button" data-transpose="1" aria-label="Transpose up">+</button>
+      </div>
+      <div class="stepper"><span>Text size</span>
+        <button type="button" data-size="-2" aria-label="Smaller text">−</button>
+        <output id="size-value"></output>
+        <button type="button" data-size="2" aria-label="Larger text">+</button>
+      </div>
+    </div>
+    <main id="scroller" tabindex="0" aria-label="Lyrics and chords">
+      <article id="sheet">
+        <h1 id="song-title"></h1>
+        <p id="song-credit"></p>
+        <div id="lines"></div>
+      </article>
+    </main>
+    <footer>
+      <p id="note" role="status"></p>
+      <div class="controls">
+        <button type="button" id="silence">Stop</button>
+        <button type="button" id="next"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../song-player/js/music.js"></script>
+  <script src="../song-player/js/library.js"></script>
+  <script src="../song-player/js/shapes.js"></script>
+  <script src="../ear-trainer/js/synth.js"></script>
+  <script src="../ear-trainer/js/player.js"></script>
+  <script src="../song-quiz/js/progression.js"></script>
+  <script src="js/voicing.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

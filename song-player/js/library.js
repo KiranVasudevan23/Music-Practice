@@ -11,6 +11,7 @@
       id: text('id') || newId(), title: text('title') || 'Untitled', artist: text('artist'),
       writers: text('writers'), text: text('text'),
       transpose: Math.round(clamp(song.transpose, -11, 11, 0)),
+      singTranspose: Math.round(clamp(song.singTranspose, -11, 11, 0)), // key for Sing along
       speed: Math.round(clamp(song.speed, 1, 40, 12)),
       updated: clamp(song.updated, 0, Infinity, 0),
     };

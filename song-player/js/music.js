@@ -152,6 +152,13 @@
       : line);
   }
 
+  // The plain chords in one piece of text: '(G)' -> ['G'], 'G-D-Em' -> ['G', 'D', 'Em']
+  function chordsIn(label) {
+    if (!isChord(label)) return [];
+    const bare = CHORD.test(label) ? label : label.replace(/^[(*]+|[)*,]+$/g, '');
+    return CHORD.test(bare) ? [bare] : bare.split('-');
+  }
+
   // The chords and plain lyrics in each part of a song, in order:
   // [{ name: 'Verse 1', chords: ['G', 'D'], lyrics: ['First line', 'Second line'] }]
   function sections(source, steps = 0) {
@@ -164,14 +171,10 @@
       }
       const labels = line.kind === 'chords' ? tokens(line.text).map(t => t.label)
         : line.kind === 'lyric' ? line.words.flat().map(p => p.chord).filter(Boolean) : [];
-      for (const label of labels.filter(isChord)) {
-        // Tidy things like (G) and G-D-Em into single chords.
-        const bare = CHORD.test(label) ? label : label.replace(/^[(*]+|[)*,]+$/g, '');
-        out[out.length - 1].chords.push(...(CHORD.test(bare) ? [bare] : bare.split('-')));
-      }
+      out[out.length - 1].chords.push(...labels.flatMap(chordsIn));
     }
     return out.filter(part => part.chords.length);
   }
 
-  root.Music = { isChord, isChordLine, parse, details, transpose, sections };
+  root.Music = { isChord, isChordLine, parse, details, transpose, sections, chordsIn };
 })(this);

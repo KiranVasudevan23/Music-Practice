@@ -17,6 +17,8 @@ h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
 }
 .ear  { --color: light-dark(#0b5f59, #6fd0c5); }
 .song { --color: light-dark(#6a3289, #d3a6ee); }
+.sing { --color: light-dark(#94401a, #f2b083); }
+.quiz { --color: light-dark(#1f4f99, #93bbf5); }
 .choice strong { display: block; font-size: 22px; }
 .choice:hover { filter: brightness(1.08); }
 .choice:focus-visible { outline: 3px solid var(--color); outline-offset: 3px; }

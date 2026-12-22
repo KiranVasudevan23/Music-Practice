@@ -88,6 +88,22 @@ input:not([type=range]), textarea {
 .chords { color: var(--chord); font-weight: 700; white-space: pre-wrap; margin-bottom: .35em; }
 .tab { font: .8em/1.3 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; }
 
+/* Chord diagrams, folded away until opened */
+#shapes { margin-top: 1em; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: auto; font-size: 16px; }
+#shapes summary { padding: 11px 14px; cursor: pointer; color: var(--accent); font-weight: 600; touch-action: manipulation; }
+#shape-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 8px; padding: 6px 10px; }
+#shapes figure { margin: 0; text-align: center; min-width: 0; }
+#shapes figcaption { color: var(--chord); font-weight: 700; overflow-wrap: anywhere; }
+#shapes small, #shapes p { color: var(--soft); font-size: 14px; line-height: 1.35; }
+#shapes small { display: block; }
+#shapes p { padding: 8px 14px 14px; }
+#shapes svg { display: block; width: 100%; max-width: 120px; margin: 0 auto; }
+#shapes line { stroke: var(--soft); stroke-width: 1; }
+#shapes .nut { stroke: var(--ink); stroke-width: 4; }
+#shapes rect { fill: var(--ink); }
+#shapes text { fill: var(--ink); font-size: 12px; text-anchor: middle; }
+#shapes text.finger { fill: var(--surface); font-size: 10.5px; font-weight: 700; }
+
 #player footer {
   background: var(--surface); border-top: 1px solid var(--line);
   padding: 10px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));

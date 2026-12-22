@@ -185,6 +185,7 @@ Tap them again to leave the stage
     $('edit').href = `#/edit/${song.id}`;
     $('speed').value = song.speed;
     scroller.setSpeed(song.speed);
+    $('shapes').open = false;
     show('player');
     drawSong();
     setSize(0);
@@ -212,7 +213,20 @@ Tap them again to leave the stage
         el('span', { className: 'word' }, ...word.map(({ chord, text }) =>
           el('span', { className: 'piece' }, ...(hasChords ? [el('b', { textContent: chord })] : []), el('span', { textContent: text }))))));
     }));
+    drawShapes();
     $('transpose-value').textContent = playing.transpose > 0 ? `+${playing.transpose}` : playing.transpose;
+  }
+
+  // One diagram for each different chord, in the order the song uses them.
+  function drawShapes() {
+    const chords = new Set(Music.sections(playing.text, playing.transpose).flatMap(part => part.chords));
+    $('shapes').hidden = !chords.size;
+    $('shape-list').replaceChildren(...[...chords].map(label => {
+      const shape = Shapes.find(label);
+      return el('figure', {}, el('figcaption', { textContent: label }),
+        shape ? Shapes.draw(label, shape) : el('small', { textContent: 'No diagram yet' }),
+        ...(shape && shape.note ? [el('small', { textContent: shape.note })] : []));
+    }));
   }
 
   function setSize(change) {
@@ -240,8 +254,20 @@ Tap them again to leave the stage
     return speed;
   }
 
-  $('play').addEventListener('click', scroller.toggle);
-  $('sheet').addEventListener('click', () => { if (!String(getSelection())) scroller.toggle(); });
+  // Diagrams fold away when scrolling starts, so the song moves straight to the lyrics.
+  function toggleScroll() {
+    if ($('shapes').open && $('play').textContent === 'Scroll') {
+      const box = $('scroller'), before = box.scrollTop, height = $('shapes').offsetHeight;
+      $('shapes').open = false;
+      box.scrollTop = Math.max(0, before - (height - $('shapes').offsetHeight)); // keep your place in the lyrics
+    }
+    scroller.toggle();
+  }
+  $('play').addEventListener('click', toggleScroll);
+  $('sheet').addEventListener('click', event => {
+    if (!event.target.closest('#shapes') && !String(getSelection())) toggleScroll();
+  });
+  $('shapes').addEventListener('toggle', () => { if (playing) showTime(); });
   $('speed').addEventListener('input', event => setSpeed(Number(event.target.value)));
   $('speed').addEventListener('change', event => remember({ speed: Number(event.target.value) }));
   $('more-toggle').addEventListener('click', () => {
@@ -261,7 +287,7 @@ Tap them again to leave the stage
 
   document.addEventListener('keydown', event => {
     if (!playing || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === ' ' && !event.target.closest('button, a')) { event.preventDefault(); if (!event.repeat) scroller.toggle(); }
+    if (event.key === ' ' && !event.target.closest('button, a, summary')) { event.preventDefault(); if (!event.repeat) toggleScroll(); }
     if (event.key === '+' || event.key === '=') remember({ speed: setSpeed(playing.speed + 1) });
     if (event.key === '-') remember({ speed: setSpeed(playing.speed - 1) });
   });

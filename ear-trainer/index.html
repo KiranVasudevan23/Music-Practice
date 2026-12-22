@@ -39,29 +39,6 @@
         <p class="error" id="types-error" role="alert"></p>
       </fieldset>
 
-      <fieldset data-for="chord member">
-        <legend>Play the chord</legend>
-        <div class="choices">
-          <label><input type="radio" name="mode" value="together"><span>All at once</span></label>
-          <label><input type="radio" name="mode" value="broken"><span>One note at a time</span></label>
-          <label><input type="radio" name="mode" value="both"><span>One at a time, then together</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset data-for="song" id="song-empty">
-        <p>Add songs with chords in the <a href="../song-player/index.html">song player</a> first. This quiz uses the songs saved on this device.</p>
-      </fieldset>
-
-      <fieldset data-for="song">
-        <legend>How to quiz you</legend>
-        <div class="choices">
-          <label><input type="radio" name="songMode" value="sound"><span>Pick the right sound</span></label>
-          <label><input type="radio" name="songMode" value="find"><span>Find the wrong chord</span></label>
-          <label><input type="radio" name="songMode" value="names"><span>Pick the right names</span></label>
-          <label><input type="radio" name="songMode" value="memory"><span>From memory</span></label>
-        </div>
-      </fieldset>
-
       <fieldset>
         <legend>Sound</legend>
         <div class="choices">
@@ -97,16 +74,18 @@
       </header>
       <progress id="meter" aria-label="Questions answered"></progress>
       <h1 id="prompt"></h1>
-      <p id="context"></p>
-      <div id="lyrics"></div>
-      <div class="choices" id="steps" role="group" aria-label="Play one chord at a time"></div>
       <div class="choices">
-        <button type="button" id="replay"><span id="replay-label"></span> <kbd>R</kbd></button>
-        <button type="button" id="swap">Different part</button>
+        <button type="button" id="replay">Play again <kbd>R</kbd></button>
       </div>
-      <p id="target"></p>
+      <fieldset id="play-mode">
+        <legend>Play the chord</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="together"><span>All at once</span></label>
+          <label><input type="radio" name="mode" value="broken"><span>One note at a time</span></label>
+          <label><input type="radio" name="mode" value="both"><span>One at a time, then together</span></label>
+        </div>
+      </fieldset>
       <div id="options" class="options"></div>
-      <button type="button" class="primary" id="check"></button>
       <div id="feedback" hidden>
         <p id="verdict" role="status"></p>
         <p id="explain"></p>
@@ -130,9 +109,6 @@
   <script src="js/theory.js"></script>
   <script src="js/synth.js"></script>
   <script src="js/player.js"></script>
-  <script src="../song-player/js/music.js"></script>
-  <script src="../song-player/js/library.js"></script>
-  <script src="js/progression.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Music Practice
 
-One app with two parts: ear training, and a song player with scrolling lyrics and chords.
+One app with four parts: ear training, a song player with scrolling lyrics and chords, sing along, and a song quiz.
 
 Double-click `index.html` to start. Nothing to install, no ads or trackers.
 
@@ -17,11 +17,21 @@ Do not upload a `song-player-backup` file to GitHub. That would make your songs 
 6. Open it once from the new icon while online. After that it works offline.
 7. To bring in songs: **Back up songs** on your Mac, then **Restore from a file** on the phone.
 
-## Song progressions quiz
+## Song quiz
 
-In ear training, **Song progressions** uses the songs saved in the song player on the same device.
+Its own button on the start screen. It uses the songs saved in the song player on the same device.
 It has four quiz types: pick the right sound, find the wrong chord, pick the right names, and from memory.
 Label parts of your songs, like `[Verse]` and `[Chorus]`, so it can tell you which part it is asking about.
+
+## Chord diagrams
+
+In the song player, tap **Chords in this song** under the title to see how to play each chord on guitar.
+The diagrams are for standard tuning and follow **Transpose**. The shapes are in `song-player/js/shapes.js`.
+
+## Sing along
+
+Uses the same songs as the song player. Tap any chord, or the big **Next** button, to hear it, and sing over it.
+Each chord rings until the next one. Choose strings, piano or guitar. It remembers its own key for each song.
 
 ## What each part does
 
@@ -30,6 +40,8 @@ Label parts of your songs, like `[Verse]` and `[Chorus]`, so it can tell you whi
 | `index.html`, `style.css` | The start screen |
 | `ear-trainer/` | The ear training app |
 | `song-player/` | The song player app |
+| `sing-along/` | The sing along app |
+| `song-quiz/` | The song quiz |
 | `manifest.webmanifest`, `icons/` | App name and icon for your phone |
 | `sw.js` | Keeps a copy so the app works offline |
 

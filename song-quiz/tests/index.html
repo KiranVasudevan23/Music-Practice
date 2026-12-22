@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Song Quiz tests</title>
+<pre id="out">Running…
+</pre>
+<script>
+  const log = text => { document.getElementById('out').textContent += text + '\n'; };
+  addEventListener('error', e => log('FAILED: ' + e.message));
+</script>
+<script src="../../ear-trainer/js/theory.js"></script>
+<script src="../../song-player/js/music.js"></script>
+<script src="../js/progression.js"></script>
+<script src="run.js"></script>
