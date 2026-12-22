@@ -15,7 +15,7 @@ Do not upload a `song-player-backup` file to GitHub. That would make your songs 
 4. After a minute or two, open the link it shows on your phone.
 5. iPhone (Safari): **Share > Add to Home Screen**. Android (Chrome): **menu > Add to Home screen**.
 6. Open it once from the new icon while online. After that it works offline.
-7. To bring in songs: **Back up songs** on your Mac, then **Restore from a file** on the phone.
+7. To bring in songs: on your Mac, open **Manage songs > Back up songs**. On the phone, open **Manage songs > Restore from a file**.
 
 ## Song quiz
 
@@ -27,6 +27,12 @@ Label parts of your songs, like `[Verse]` and `[Chorus]`, so it can tell you whi
 
 In the song player, tap **Chords in this song** under the title to see how to play each chord on guitar.
 The diagrams are for standard tuning and follow **Transpose**. The shapes are in `song-player/js/shapes.js`.
+
+## Capo helper
+
+In the song player, open **Adjust**. **Capo** moves the capo and changes the chord shapes, keeping the same sound.
+The suggestions show the easiest capo for the current key, and for the key you picked in Sing along.
+A line such as `Capo 3` in a pasted song is picked up automatically.
 
 ## Sing along
 
@@ -42,6 +48,7 @@ Each chord rings until the next one. Choose strings, piano or guitar. It remembe
 | `song-player/` | The song player app |
 | `sing-along/` | The sing along app |
 | `song-quiz/` | The song quiz |
+| `manage-songs/` | Add, restore and back up songs |
 | `manifest.webmanifest`, `icons/` | App name and icon for your phone |
 | `sw.js` | Keeps a copy so the app works offline |
 

@@ -7,8 +7,9 @@ const FILES = [
   'ear-trainer/index.html', 'ear-trainer/style.css',
   'ear-trainer/js/theory.js', 'ear-trainer/js/synth.js', 'ear-trainer/js/player.js', 'ear-trainer/js/app.js',
   'song-player/index.html', 'song-player/style.css',
-  'song-player/js/music.js', 'song-player/js/shapes.js', 'song-player/js/library.js', 'song-player/js/scroller.js', 'song-player/js/app.js',
+  'song-player/js/music.js', 'song-player/js/shapes.js', 'song-player/js/library.js', 'song-player/js/capo.js', 'song-player/js/scroller.js', 'song-player/js/app.js',
   'song-quiz/index.html', 'song-quiz/style.css', 'song-quiz/js/progression.js', 'song-quiz/js/app.js',
+  'manage-songs/index.html', 'manage-songs/style.css', 'manage-songs/js/app.js',
   'sing-along/index.html', 'sing-along/style.css', 'sing-along/js/voicing.js', 'sing-along/js/app.js',
 ];
 

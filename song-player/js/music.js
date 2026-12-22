@@ -116,6 +116,12 @@
     return { title: find('title|t'), artist: find('artist|subtitle|st'), writers: find('composer|lyricist') };
   }
 
+  // The capo fret a pasted song asks for, from a line such as "Capo 3" or {capo: 3}. Otherwise 0.
+  function capo(source) {
+    const found = source.match(/^\s*[[{(*]?\s*capo\b\s*:?\s*(?:on\s+)?(?:the\s+)?(?:fret\s+)?(\d)(?!\d)/mi);
+    return found && Number(found[1]) <= 7 ? Number(found[1]) : 0;
+  }
+
   // ---- Transposing ----
   const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const FLATS  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -176,5 +182,5 @@
     return out.filter(part => part.chords.length);
   }
 
-  root.Music = { isChord, isChordLine, parse, details, transpose, sections, chordsIn };
+  root.Music = { isChord, isChordLine, parse, details, transpose, sections, chordsIn, capo };
 })(this);

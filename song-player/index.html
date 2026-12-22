@@ -23,20 +23,10 @@
     <input type="search" id="search" placeholder="Search title or artist" aria-label="Search title or artist">
     <ul id="songs"></ul>
     <div id="empty">
-      <p>No songs yet. Paste in lyrics and chords, and they stay on this device.</p>
+      <p>No songs yet. Paste in lyrics and chords, and they stay on this device. Have a backup file? Restore it in <a href="../manage-songs/index.html">Manage songs</a>.</p>
       <button type="button" id="example">Add an example song</button>
     </div>
     <p id="no-match">No songs match your search.</p>
-    <section class="backup">
-      <h2>Backup</h2>
-      <p>Songs are saved only on this device. Back them up to keep them safe, or to copy them to another device.</p>
-      <div class="row">
-        <button type="button" id="backup">Back up songs</button>
-        <button type="button" id="restore">Restore from a file</button>
-        <input type="file" id="restore-file" accept=".json,application/json" hidden>
-      </div>
-      <p id="backup-message" role="status"></p>
-    </section>
   </main>
 
   <!-- 2. Add or edit -->
@@ -72,7 +62,7 @@
         <details id="shapes">
           <summary>Chords in this song</summary>
           <div id="shape-list"></div>
-          <p>Numbers show fingers: 1 index, 2 middle, 3 ring, 4 little. ○ is an open string, × is not played.</p>
+          <p>Numbers show fingers: 1 index, 2 middle, 3 ring, 4 little. ○ is an open string, × is not played. With a capo, count frets from the capo.</p>
         </details>
         <div id="lines"></div>
       </article>
@@ -84,11 +74,17 @@
           <output id="transpose-value"></output>
           <button type="button" data-transpose="1" aria-label="Transpose up">+</button>
         </div>
+        <div class="stepper"><span>Capo</span>
+          <button type="button" data-capo="-1" aria-label="Capo down one fret">−</button>
+          <output id="capo-value"></output>
+          <button type="button" data-capo="1" aria-label="Capo up one fret">+</button>
+        </div>
         <div class="stepper"><span>Text size</span>
           <button type="button" data-size="-2" aria-label="Smaller text">−</button>
           <output id="size-value"></output>
           <button type="button" data-size="2" aria-label="Larger text">+</button>
         </div>
+        <div id="capo-help"></div>
       </div>
       <div class="controls">
         <button type="button" class="primary" id="play">Scroll</button>
@@ -103,6 +99,7 @@
   <script src="js/music.js"></script>
   <script src="js/shapes.js"></script>
   <script src="js/library.js"></script>
+  <script src="js/capo.js"></script>
   <script src="js/scroller.js"></script>
   <script src="js/app.js"></script>
 </body>

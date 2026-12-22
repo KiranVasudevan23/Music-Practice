@@ -20,5 +20,11 @@ h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
 .sing { --color: light-dark(#94401a, #f2b083); }
 .quiz { --color: light-dark(#1f4f99, #93bbf5); }
 .choice strong { display: block; font-size: 22px; }
+.manage {
+  display: block; margin-top: 6px; padding: 14px; text-align: center; text-decoration: none; color: inherit;
+  border: 1px solid light-dark(#cdd1d9, #3b424e); border-radius: 12px; touch-action: manipulation;
+}
+.manage:hover { border-color: currentColor; }
+.manage:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .choice:hover { filter: brightness(1.08); }
 .choice:focus-visible { outline: 3px solid var(--color); outline-offset: 3px; }

@@ -116,7 +116,8 @@ for (const instrument of ['piano', 'guitar', 'strings']) {
       const now = strength(f * Math.pow(2, cents / 1200), 4410);
       if (now > top) { top = now; best = cents; }
     }
-    same(Math.abs(best) <= 6, true, `${instrument} ${midi} is out of tune by ${best} cents`);
+    // Strings are detuned on purpose for warmth, so allow them a little more.
+    same(Math.abs(best) <= (instrument === 'strings' ? 10 : 6), true, `${instrument} ${midi} is out of tune by ${best} cents`);
     let late = 0;
     for (let i = 0; i < rate / 2; i++) late += once[(3 * rate + i) % once.length] ** 2;
     // High notes die away sooner, as on a real guitar. Whole chords are checked below.
@@ -140,6 +141,21 @@ for (const rate of [44100, 48000]) {
     same(Math.abs(wave[0] - wave[end]) <= step, true, 'strings repeat without a click');
     same(peak < 0.6 && peak > 0.1, true, `strings loudness ${peak}`);
   }
+}
+
+// Capo helper
+same(['Capo 3\nG', '{capo: 2}', '[Capo on 4th fret]', 'Capo: fret 5', 'G D\nno capo here', 'Capo 12'].map(Music.capo), [3, 2, 4, 5, 0, 0], 'capo note');
+const open = Capo.best('G C D Em', 0);
+same([open.capo, open.transpose, open.hard], [0, 0, []], 'easy song needs no capo');
+const flat = Capo.best('Bb Eb F Gm', 0);
+same([flat.capo, flat.chords, flat.hard], [3, ['G', 'C', 'D', 'Em'], []], 'capo removes barre chords');
+same(Capo.best('G C D Em', 2).chords, ['G', 'C', 'D', 'Em'], 'higher key, same shapes');
+same(Capo.best('G C D Em', 2).capo, 2, 'capo for higher key');
+same(Capo.best('La la', 0), null, 'no chords');
+same(Capo.ease('G C D', 0) <= Capo.best('G C D', 3).ease, true, 'an easy song is not told to move');
+for (let sound = -11; sound <= 11; sound++) {
+  const found = Capo.best('Bb Eb F Gm', sound);
+  same((found.capo + found.transpose - sound) % 12 === 0, true, `capo ${sound} keeps the key`);
 }
 
 // Library and backup

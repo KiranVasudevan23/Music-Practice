@@ -47,11 +47,9 @@ input:not([type=range]), textarea {
 #songs { list-style: none; margin: 16px 0 0; padding: 0; }
 #songs a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 #songs strong { display: block; font-size: 18px; }
-#songs span, .backup p, .help, #no-match { color: var(--soft); }
+#songs span, .help, #no-match { color: var(--soft); }
 #no-match { margin-top: 16px; }
 #empty p { margin-bottom: 16px; }
-.backup { margin-top: 56px; }
-.backup p { margin: 6px 0 14px; }
 
 /* Editor */
 #editor h1 { margin-bottom: 20px; }
@@ -119,7 +117,13 @@ input:not([type=range]), textarea {
 .stepper span { min-width: 84px; }
 .stepper button { width: 44px; padding: 8px 0; }
 .stepper output { min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+#capo-help { flex-basis: 100%; display: grid; gap: 8px; }
+#capo-help:empty { display: none; }
+#capo-help button { text-align: left; white-space: normal; line-height: 1.35; }
+#capo-help span, #capo-help p { display: block; color: var(--soft); font-size: 15px; }
+#capo-help strong { display: block; font-size: 15px; }
 
 /* Link back to the start screen */
 .home { display: inline-block; padding: 8px 0; margin-bottom: 6px; color: var(--accent); text-decoration: none; }
+#empty p a { color: var(--accent); }
 .home:hover { text-decoration: underline; }

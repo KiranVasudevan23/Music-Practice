@@ -12,6 +12,7 @@
       writers: text('writers'), text: text('text'),
       transpose: Math.round(clamp(song.transpose, -11, 11, 0)),
       singTranspose: Math.round(clamp(song.singTranspose, -11, 11, 0)), // key for Sing along
+      capo: Number.isInteger(song.capo) ? clamp(song.capo, 0, 7, 0) : null, // null: whatever the song text says
       speed: Math.round(clamp(song.speed, 1, 40, 12)),
       updated: clamp(song.updated, 0, Infinity, 0),
     };

@@ -28,7 +28,6 @@
   // ---- Song list ----
   function openLibrary() {
     document.title = 'Song Player';
-    $('backup-message').textContent = '';
     drawList();
     show('library');
   }
@@ -42,7 +41,6 @@
     $('search').hidden = !songs.length;
     $('empty').hidden = songs.length > 0;
     $('no-match').hidden = !songs.length || found.length > 0;
-    $('backup').disabled = !songs.length;
   }
   $('search').addEventListener('input', drawList);
 
@@ -73,36 +71,7 @@ Tap them again to leave the stage
     go(`/song/${song.id}`);
   });
 
-  // ---- Backup ----
-  $('backup').addEventListener('click', async () => {
-    const count = Library.all().length;
-    const name = `song-player-backup-${new Date().toLocaleDateString('en-CA')}.json`;
-    const file = new File([Library.backup()], name, { type: 'application/json' });
-    // Phones get the share sheet (Save to Files, AirDrop). Computers get a download.
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); return; }
-      catch (error) { if (error.name === 'AbortError') return; }
-    }
-    const url = URL.createObjectURL(file);
-    el('a', { href: url, download: name }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-    $('backup-message').textContent = `Backup file created with ${count} song${count === 1 ? '' : 's'}.`;
-  });
-
-  $('restore').addEventListener('click', () => $('restore-file').click());
-  $('restore-file').addEventListener('change', async event => {
-    const file = event.target.files[0];
-    event.target.value = '';
-    if (!file) return;
-    let message;
-    try {
-      const { added, updated, unchanged } = Library.restore(await file.text());
-      message = `${added} added, ${updated} updated, ${unchanged} already up to date.`;
-    } catch (error) { message = problem(error); }
-    drawList();
-    $('backup-message').textContent = message;
-  });
-
+  // ---- Saving problems ----
   const problem = error => error.name === 'QuotaExceededError'
     ? 'This browser is out of storage space, so nothing was saved.' : error.message;
 
@@ -179,9 +148,6 @@ Tap them again to leave the stage
     playing = song;
     document.title = song.title;
     $('song-title').textContent = song.title;
-    const credit = [song.artist, song.writers && `Written by ${song.writers}`].filter(Boolean);
-    $('song-credit').textContent = credit.join('. ');
-    $('song-credit').hidden = !credit.length;
     $('edit').href = `#/edit/${song.id}`;
     $('speed').value = song.speed;
     scroller.setSpeed(song.speed);
@@ -214,7 +180,55 @@ Tap them again to leave the stage
           el('span', { className: 'piece' }, ...(hasChords ? [el('b', { textContent: chord })] : []), el('span', { textContent: text }))))));
     }));
     drawShapes();
-    $('transpose-value').textContent = playing.transpose > 0 ? `+${playing.transpose}` : playing.transpose;
+    drawCapo();
+  }
+
+  // ---- Capo ----
+  // The chords on screen are the shapes you hold. The capo raises how they sound.
+  const capoNow = () => playing.capo ?? Music.capo(playing.text);
+  const signed = steps => steps > 0 ? `+${steps}` : `${steps}`;
+
+  function drawCapo() {
+    const capo = capoNow(), written = Music.capo(playing.text);
+    const credit = [playing.artist, playing.writers && `Written by ${playing.writers}`, capo && `Capo ${capo}`].filter(Boolean);
+    $('song-credit').textContent = credit.join('. ');
+    $('song-credit').hidden = !credit.length;
+
+    // Transpose shows how far the sound has moved, whatever the capo is doing.
+    let moved = (playing.transpose + capo - written) % 12;
+    if (capo !== written && Math.abs(moved) > 6) moved -= 12 * Math.sign(moved);
+    $('transpose-value').textContent = signed(moved);
+    $('capo-value').textContent = capo;
+    const [down, up] = $('more').querySelectorAll('[data-capo]');
+    down.disabled = capo <= 0;
+    up.disabled = capo >= Capo.MAX;
+
+    const sound = playing.transpose + capo;
+    const help = [suggestion('Easiest in this key', sound, capo)];
+    // Offer the key you chose in Sing along, if it is different.
+    if ((playing.singTranspose || !written) && (playing.singTranspose - sound) % 12 !== 0) {
+      help.push(suggestion(`Easiest in your Sing along key (${signed(playing.singTranspose)})`, playing.singTranspose, null));
+    }
+    $('capo-help').replaceChildren(...help.filter(Boolean));
+  }
+
+  // A button that moves the capo to the easiest place for this sound.
+  function suggestion(title, sound, current) {
+    const found = Capo.best(playing.text, sound);
+    if (!found) return null;
+    // Don't suggest a move unless the chords really get easier.
+    if (current !== null && (found.capo === current || Capo.ease(playing.text, playing.transpose) <= found.ease)) return el('p', { textContent: 'This is already the easiest capo for this key.' });
+    const list = chords => chords.slice(0, 6).join(' ') + (chords.length > 6 ? ' …' : '');
+    const where = found.capo ? `capo ${found.capo}` : 'no capo';
+    const hard = found.hard.length ? `. Still tricky: ${list(found.hard)}` : '';
+    const button = el('button', { type: 'button' },
+      el('strong', { textContent: `${title}: ${where}` }), el('span', { textContent: `Play ${list(found.chords)}${hard}` }));
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      remember({ capo: found.capo, transpose: found.transpose });
+      drawSong();
+    });
+    return button;
   }
 
   // One diagram for each different chord, in the order the song uses them.
@@ -277,7 +291,13 @@ Tap them again to leave the stage
     showTime();
   });
   $('more').addEventListener('click', event => {
-    const { transpose, size: change } = event.target.dataset;
+    const { transpose, capo, size: change } = event.target.dataset;
+    if (capo) {
+      // Moving the capo keeps the sound the same and changes the shapes.
+      const from = capoNow(), to = Math.min(Capo.MAX, Math.max(0, from + Number(capo)));
+      remember({ capo: to, transpose: (playing.transpose + from - to) % 12 });
+      drawSong();
+    }
     if (change) setSize(Number(change));
     if (transpose) {
       remember({ transpose: (playing.transpose + Number(transpose)) % 12 });

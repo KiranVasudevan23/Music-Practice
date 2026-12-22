@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manage songs</title>
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Music Practice">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a class="home" href="../index.html">Home</a>
+    <h1>Manage songs</h1>
+    <p id="count"></p>
+
+    <section>
+      <h2>Add a song</h2>
+      <p>Paste in lyrics and chords.</p>
+      <a class="button primary" href="../song-player/index.html#/new">Add a song</a>
+    </section>
+
+    <section>
+      <h2>Restore songs from a file</h2>
+      <p>Bring in a song library from a backup file. Your other songs stay. If a song is in both places, the newer version wins.</p>
+      <button type="button" id="restore">Restore from a file</button>
+      <input type="file" id="restore-file" accept=".json,application/json" hidden>
+    </section>
+
+    <section>
+      <h2>Back up your songs</h2>
+      <p>Songs are saved only on this device. A backup file keeps them safe and copies them to another device.</p>
+      <button type="button" id="backup">Back up songs</button>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <details>
+      <summary>Got a song file from someone?</summary>
+      <ol>
+        <li>Save the file on your phone or computer.</li>
+        <li>On an iPhone, first add this app to your Home Screen (in Safari, <strong>Share</strong> then <strong>Add to Home Screen</strong>) and open it from that icon. The icon can keep its songs separately from Safari.</li>
+        <li>Open <strong>Manage songs</strong> and tap <strong>Restore from a file</strong>.</li>
+      </ol>
+    </details>
+  </main>
+
+  <script src="../song-player/js/library.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
